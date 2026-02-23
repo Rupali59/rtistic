@@ -1,9 +1,11 @@
-import { MongoClient, Db } from 'mongodb';
+import { MongoClient, Db } from "mongodb";
 
 if (!process.env.MONGODB_URI) {
-  console.warn('MONGODB_URI not found. Please add your MongoDB URI to .env.local');
+  console.warn(
+    "MONGODB_URI not found. Please add your MongoDB URI to .env.local"
+  );
   // Use a default connection string for build time
-  process.env.MONGODB_URI = 'mongodb://localhost:27017/rtistic';
+  process.env.MONGODB_URI = "mongodb://localhost:27017/rtistic";
 }
 
 const uri = process.env.MONGODB_URI;
@@ -12,7 +14,7 @@ const options = {};
 let client: MongoClient;
 let clientPromise: Promise<MongoClient>;
 
-if (process.env.NODE_ENV === 'development') {
+if (process.env.NODE_ENV === "development") {
   // In development mode, use a global variable so that the value
   // is preserved across module reloads caused by HMR (Hot Module Replacement).
   let globalWithMongo = global as typeof globalThis & {
@@ -36,5 +38,5 @@ export default clientPromise;
 
 export async function getDatabase(): Promise<Db> {
   const client = await clientPromise;
-  return client.db('rtistic');
+  return client.db("rtistic");
 }

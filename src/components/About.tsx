@@ -59,9 +59,9 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               At RTistic, we believe that every moment deserves to be celebrated
-              with something truly special. Our journey began in 2018 when our founder, 
-              Rupali, started crafting personalized paper gifts for friends and family 
-              from her small Mumbai apartment.
+              with something truly special. Our journey began in 2018 when our
+              founder, Rupali, started crafting personalized paper gifts for
+              friends and family from her small Mumbai apartment.
             </motion.p>
 
             <motion.p
@@ -71,11 +71,11 @@ export default function About() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              What started as a passion project quickly grew into a full-service 
-              gifting agency. Today, we've created over 1000+ beautiful paper crafts 
-              for clients across India, from intimate wedding invitations to grand 
-              corporate events. Our team of skilled artisans brings years of experience 
-              and an unwavering commitment to excellence.
+              What started as a passion project quickly grew into a full-service
+              gifting agency. Today, we've created over 1000+ beautiful paper
+              crafts for clients across India, from intimate wedding invitations
+              to grand corporate events. Our team of skilled artisans brings
+              years of experience and an unwavering commitment to excellence.
             </motion.p>
 
             <motion.div
@@ -92,8 +92,9 @@ export default function About() {
                     Our Mission
                   </h4>
                   <p className="text-deep-plum/80 text-sm">
-                    To transform ordinary moments into extraordinary memories through 
-                    handcrafted paper creations that tell your unique story.
+                    To transform ordinary moments into extraordinary memories
+                    through handcrafted paper creations that tell your unique
+                    story.
                   </p>
                 </div>
               </div>

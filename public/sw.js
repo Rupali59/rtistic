@@ -18,13 +18,13 @@ const STATIC_CACHE_URLS = [
 ];
 
 // Install event - cache static assets
-self.addEventListener("install", (event) => {
+self.addEventListener("install", event => {
   console.log("Service Worker: Installing...");
 
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => {
+      .then(cache => {
         console.log("Service Worker: Caching static assets");
         return cache.addAll(STATIC_CACHE_URLS);
       })
@@ -32,22 +32,22 @@ self.addEventListener("install", (event) => {
         console.log("Service Worker: Installation complete");
         return self.skipWaiting();
       })
-      .catch((error) => {
+      .catch(error => {
         console.error("Service Worker: Installation failed", error);
       })
   );
 });
 
 // Activate event - clean up old caches
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", event => {
   console.log("Service Worker: Activating...");
 
   event.waitUntil(
     caches
       .keys()
-      .then((cacheNames) => {
+      .then(cacheNames => {
         return Promise.all(
-          cacheNames.map((cacheName) => {
+          cacheNames.map(cacheName => {
             if (cacheName !== CACHE_NAME) {
               console.log("Service Worker: Deleting old cache", cacheName);
               return caches.delete(cacheName);
@@ -63,7 +63,7 @@ self.addEventListener("activate", (event) => {
 });
 
 // Fetch event - serve from cache, fallback to network
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   // Skip non-GET requests
   if (event.request.method !== "GET") {
     return;
@@ -75,7 +75,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
+    caches.match(event.request).then(cachedResponse => {
       // Return cached version if available
       if (cachedResponse) {
         console.log("Service Worker: Serving from cache", event.request.url);
@@ -85,7 +85,7 @@ self.addEventListener("fetch", (event) => {
       // Otherwise fetch from network
       console.log("Service Worker: Fetching from network", event.request.url);
       return fetch(event.request)
-        .then((response) => {
+        .then(response => {
           // Don't cache non-successful responses
           if (
             !response ||
@@ -99,13 +99,13 @@ self.addEventListener("fetch", (event) => {
           const responseToCache = response.clone();
 
           // Cache the response for future use
-          caches.open(CACHE_NAME).then((cache) => {
+          caches.open(CACHE_NAME).then(cache => {
             cache.put(event.request, responseToCache);
           });
 
           return response;
         })
-        .catch((error) => {
+        .catch(error => {
           console.error("Service Worker: Fetch failed", error);
 
           // Return offline page for navigation requests
@@ -120,7 +120,7 @@ self.addEventListener("fetch", (event) => {
 });
 
 // Background sync for contact form submissions
-self.addEventListener("sync", (event) => {
+self.addEventListener("sync", event => {
   if (event.tag === "contact-form-sync") {
     console.log("Service Worker: Background sync triggered");
     event.waitUntil(
@@ -177,7 +177,7 @@ async function removeStoredFormData(id) {
 }
 
 // Push notification handling (for future use)
-self.addEventListener("push", (event) => {
+self.addEventListener("push", event => {
   if (event.data) {
     const data = event.data.json();
     console.log("Service Worker: Push notification received", data);
@@ -210,7 +210,7 @@ self.addEventListener("push", (event) => {
 });
 
 // Notification click handling
-self.addEventListener("notificationclick", (event) => {
+self.addEventListener("notificationclick", event => {
   console.log("Service Worker: Notification clicked");
 
   event.notification.close();

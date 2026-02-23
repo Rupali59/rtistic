@@ -2,6 +2,16 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import {
+  subtleFloat,
+  gentlePulse,
+  softGlow,
+  gentleSlide,
+  subtleRotate,
+  breathingEffect,
+  softBounce,
+  gentleFade,
+} from "@/lib/animations";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -78,7 +88,7 @@ export default function Contact() {
     >
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       [name]: value,
     }));
@@ -139,14 +149,24 @@ export default function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gold-end mb-6">
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gold-end mb-6"
+            variants={subtleFloat}
+            animate="animate"
+          >
             Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-xl text-ivory-white/90 max-w-3xl mx-auto">
+          </motion.h2>
+          <motion.p
+            className="text-xl text-ivory-white/90 max-w-3xl mx-auto"
+            variants={gentleFade}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
             Ready to bring your paper craft vision to life? We&apos;d love to
             hear from you and discuss how we can make your special occasion even
             more memorable.
-          </p>
+          </motion.p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16">
@@ -156,8 +176,14 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            variants={breathingEffect}
+            animate="animate"
           >
-            <div className="bg-ivory-white rounded-2xl p-8 shadow-xl">
+            <motion.div
+              className="bg-ivory-white rounded-2xl p-8 shadow-xl"
+              variants={softGlow}
+              whileHover="hover"
+            >
               <h3 className="text-2xl font-semibold text-deep-plum mb-6">
                 Send us a Message
               </h3>
@@ -286,12 +312,15 @@ export default function Contact() {
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={isSubmitting}
                   className={`w-full btn-primary text-lg py-4 ${
                     isSubmitting ? "opacity-50 cursor-not-allowed" : ""
                   }`}
+                  variants={softBounce}
+                  whileHover={!isSubmitting ? "hover" : undefined}
+                  whileTap={!isSubmitting ? { scale: 0.98 } : undefined}
                 >
                   {isSubmitting ? (
                     <span className="flex items-center justify-center">
@@ -320,9 +349,9 @@ export default function Contact() {
                   ) : (
                     "Send Message"
                   )}
-                </button>
+                </motion.button>
               </form>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Contact Info & Social */}
@@ -332,6 +361,8 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-8"
+            variants={subtleFloat}
+            animate="animate"
           >
             {/* Contact Information */}
             <div>
@@ -349,6 +380,8 @@ export default function Contact() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     className="flex items-center p-4 bg-ivory-white/10 rounded-xl hover:bg-ivory-white/20 transition-colors group"
+                    variants={softBounce}
+                    whileHover="hover"
                   >
                     <div className="text-2xl mr-4">{info.icon}</div>
                     <div>
@@ -382,6 +415,8 @@ export default function Contact() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     className="flex items-center p-4 bg-ivory-white/10 rounded-xl hover:bg-gold-start/20 transition-all duration-300 group"
+                    variants={subtleRotate}
+                    whileHover="hover"
                   >
                     <div className="text-2xl mr-3">{social.icon}</div>
                     <div>
@@ -404,6 +439,8 @@ export default function Contact() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4 }}
               className="bg-gradient-gold rounded-xl p-6"
+              variants={softGlow}
+              whileHover="hover"
             >
               <div className="text-2xl mb-3">⚡</div>
               <h4 className="text-lg font-semibold text-deep-plum mb-2">

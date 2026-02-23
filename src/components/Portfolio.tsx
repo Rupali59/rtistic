@@ -3,6 +3,16 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+import {
+  subtleFloat,
+  gentlePulse,
+  softGlow,
+  gentleSlide,
+  subtleRotate,
+  breathingEffect,
+  softBounce,
+  gentleFade,
+} from "@/lib/animations";
 
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -132,7 +142,7 @@ export default function Portfolio() {
   const filteredItems =
     activeCategory === "all"
       ? portfolioItems
-      : portfolioItems.filter((item) => item.category === activeCategory);
+      : portfolioItems.filter(item => item.category === activeCategory);
 
   return (
     <section id="portfolio" className="section-padding bg-deep-plum">
@@ -145,13 +155,23 @@ export default function Portfolio() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gold-end mb-6">
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gold-end mb-6"
+            variants={subtleFloat}
+            animate="animate"
+          >
             Our <span className="gradient-text">Portfolio</span>
-          </h2>
-          <p className="text-xl text-ivory-white/90 max-w-3xl mx-auto">
+          </motion.h2>
+          <motion.p
+            className="text-xl text-ivory-white/90 max-w-3xl mx-auto"
+            variants={gentleFade}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
             Explore our collection of beautiful paper craft creations. Each
             piece is carefully crafted with love and attention to detail.
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Category Filter */}
@@ -162,8 +182,8 @@ export default function Portfolio() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          {categories.map((category) => (
-            <button
+          {categories.map(category => (
+            <motion.button
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
               className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
@@ -171,9 +191,11 @@ export default function Portfolio() {
                   ? "bg-gold-start text-ivory-white shadow-lg"
                   : "bg-ivory-white/10 text-ivory-white hover:bg-gold-start/20"
               }`}
+              variants={softBounce}
+              whileHover="hover"
             >
               {category.label}
-            </button>
+            </motion.button>
           ))}
         </motion.div>
 
@@ -191,18 +213,35 @@ export default function Portfolio() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group cursor-pointer"
+              variants={subtleFloat}
+              animate="animate"
+              whileHover={{
+                y: -5,
+                transition: { duration: 0.3 },
+              }}
             >
               <div className="relative overflow-hidden rounded-2xl bg-ivory-white shadow-xl card-hover">
                 <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={`${item.title} by RTistic - ${item.description} for ${item.client} in Mumbai`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+                  <motion.div
+                    variants={gentlePulse}
+                    animate="animate"
+                    className="h-full w-full"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} by RTistic - ${item.description} for ${item.client} in Mumbai`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </motion.div>
 
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-plum/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-t from-deep-plum/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+                    variants={gentleSlide}
+                    initial="initial"
+                    whileHover="animate"
+                  >
                     <div className="text-ivory-white">
                       <h3 className="text-lg font-semibold mb-2">
                         {item.title}
@@ -217,7 +256,7 @@ export default function Portfolio() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
 
                 <div className="p-6">
@@ -259,20 +298,32 @@ export default function Portfolio() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <h3 className="text-2xl font-semibold text-gold-end mb-4">
+          <motion.h3
+            className="text-2xl font-semibold text-gold-end mb-4"
+            variants={subtleFloat}
+            animate="animate"
+          >
             Love What You See?
-          </h3>
-          <p className="text-ivory-white/90 mb-6">
+          </motion.h3>
+          <motion.p
+            className="text-ivory-white/90 mb-6"
+            variants={gentleFade}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
             Let&apos;s create something beautiful together for your special
             occasion.
-          </p>
-          <a
+          </motion.p>
+          <motion.a
             href="#contact"
             className="btn-primary text-lg px-8 py-4 inline-block"
             aria-label="Start your custom paper craft project"
+            variants={softBounce}
+            whileHover="hover"
           >
             Start Your Project
-          </a>
+          </motion.a>
         </motion.div>
       </div>
     </section>

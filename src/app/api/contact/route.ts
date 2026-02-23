@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getDatabase } from '@/lib/mongodb';
+import { NextRequest, NextResponse } from "next/server";
+import { getDatabase } from "@/lib/mongodb";
 
 export async function POST(request: NextRequest) {
   try {
@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     // Validate required fields
     if (!name || !email || !message) {
       return NextResponse.json(
-        { error: 'Name, email, and message are required' },
+        { error: "Name, email, and message are required" },
         { status: 400 }
       );
     }
@@ -18,32 +18,32 @@ export async function POST(request: NextRequest) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return NextResponse.json(
-        { error: 'Invalid email format' },
+        { error: "Invalid email format" },
         { status: 400 }
       );
     }
 
     // Connect to database
     const db = await getDatabase();
-    const collection = db.collection('contacts');
+    const collection = db.collection("contacts");
 
     // Create contact document
     const contactDoc = {
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      phone: phone?.trim() || '',
-      service: service || '',
+      phone: phone?.trim() || "",
+      service: service || "",
       message: message.trim(),
       createdAt: new Date(),
-      status: 'new', // new, contacted, closed
-      source: 'website',
+      status: "new", // new, contacted, closed
+      source: "website",
     };
 
     // Insert into database
     const result = await collection.insertOne(contactDoc);
 
     // Log successful submission
-    console.log('New contact form submission:', {
+    console.log("New contact form submission:", {
       id: result.insertedId,
       name,
       email,
@@ -54,15 +54,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: 'Thank you for your message! We will get back to you within 24 hours.',
+        message:
+          "Thank you for your message! We will get back to you within 24 hours.",
         id: result.insertedId,
       },
       { status: 201 }
     );
   } catch (error) {
-    console.error('Contact form error:', error);
+    console.error("Contact form error:", error);
     return NextResponse.json(
-      { error: 'Failed to submit message. Please try again.' },
+      { error: "Failed to submit message. Please try again." },
       { status: 500 }
     );
   }
@@ -72,9 +73,13 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   try {
     const db = await getDatabase();
-    const collection = db.collection('contacts');
-    const contacts = await collection.find({}).sort({ createdAt: -1 }).limit(10).toArray();
-    
+    const collection = db.collection("contacts");
+    const contacts = await collection
+      .find({})
+      .sort({ createdAt: -1 })
+      .limit(10)
+      .toArray();
+
     return NextResponse.json({
       success: true,
       contacts: contacts.map(contact => ({
@@ -87,9 +92,9 @@ export async function GET() {
       })),
     });
   } catch (error) {
-    console.error('Error fetching contacts:', error);
+    console.error("Error fetching contacts:", error);
     return NextResponse.json(
-      { error: 'Failed to fetch contacts' },
+      { error: "Failed to fetch contacts" },
       { status: 500 }
     );
   }

@@ -57,9 +57,10 @@ export default function Hero() {
               className="text-xl text-ivory-white/90 mb-8 leading-relaxed"
               {...createDelayedAnimation(fadeInUp, 0.4)}
             >
-              Welcome to RTistic, Mumbai's premier paper craft gifting agency. 
-              Since 2018, we've created over 1000+ beautiful, personalized paper 
-              crafts for weddings, corporate events, and special celebrations across India.
+              Welcome to RTistic, Mumbai's premier paper craft gifting agency.
+              Since 2018, we've created over 1000+ beautiful, personalized paper
+              crafts for weddings, corporate events, and special celebrations
+              across India.
             </motion.p>
 
             {/* Trust Badges */}
@@ -77,7 +78,9 @@ export default function Hero() {
               </div>
               <div className="flex items-center bg-ivory-white/10 rounded-full px-4 py-2">
                 <span className="text-gold-start mr-2">🚚</span>
-                <span className="text-sm text-ivory-white">Pan India Delivery</span>
+                <span className="text-sm text-ivory-white">
+                  Pan India Delivery
+                </span>
               </div>
             </motion.div>
 
@@ -195,7 +198,7 @@ export default function Hero() {
           const aboutSection = document.getElementById("about");
           aboutSection?.scrollIntoView({ behavior: "smooth" });
         }}
-        onKeyDown={(e) => {
+        onKeyDown={e => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             const aboutSection = document.getElementById("about");

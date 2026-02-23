@@ -26,6 +26,7 @@ Configure GitHub and Vercel to ensure deployments only happen when builds pass.
 ## GitHub Actions Workflow
 
 The `.github/workflows/build-and-test.yml` includes:
+
 - TypeScript type checking
 - ESLint linting
 - Next.js build validation
@@ -36,11 +37,13 @@ The `.github/workflows/build-and-test.yml` includes:
 ## Testing Setup
 
 1. **Create test branch:**
+
    ```bash
    git checkout -b test/deployment-protection
    ```
 
 2. **Make change and push:**
+
    ```bash
    echo "// Test comment" >> src/app/page.tsx
    git add . && git commit -m "test: verify deployment protection"
@@ -54,6 +57,7 @@ The `.github/workflows/build-and-test.yml` includes:
 ## Environment Variables
 
 Add to both:
+
 - **GitHub Actions**: Repository Settings → Secrets and Variables → Actions
 - **Vercel**: Project Settings → Environment Variables
 
@@ -70,4 +74,4 @@ Add to both:
 
 ---
 
-*This ensures only tested, working code reaches production.*
+_This ensures only tested, working code reaches production._

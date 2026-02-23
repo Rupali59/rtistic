@@ -1,0 +1,904 @@
+{
+  "projectName": "RTistic - Premium Paper Craft Gifting Agency",
+  "version": "1.0.0",
+  "lastUpdated": "2025-10-10",
+  "description": "Complete design system documentation for RTistic landing page",
+
+  "brandIdentity": {
+    "name": "RTistic",
+    "tagline": "Crafting Dreams Into Reality",
+    "mission": "To transform ordinary moments into extraordinary memories through handcrafted paper creations that tell your unique story",
+    "established": "2018",
+    "location": "Mumbai, Maharashtra, India",
+    "founder": "Rupali"
+  },
+
+  "colorPalette": {
+    "primary": {
+      "deepPlum": {
+        "hex": "#2C0F24",
+        "usage": "Primary brand color, headers, backgrounds, footer"
+      },
+      "ivoryWhite": {
+        "hex": "#F5F2EB",
+        "usage": "Main background, text on dark backgrounds, cards"
+      }
+    },
+    "accent": {
+      "goldStart": {
+        "hex": "#C5A14E",
+        "usage": "Primary CTA buttons, highlights, links"
+      },
+      "goldEnd": {
+        "hex": "#E9D8A6",
+        "usage": "Gradient endings, headings, soft accents"
+      },
+      "dustyRose": {
+        "hex": "#C68FA8",
+        "usage": "Secondary buttons, decorative elements"
+      },
+      "mutedSage": {
+        "hex": "#9BAA97",
+        "usage": "Subtle accents, section headers"
+      }
+    },
+    "neutral": {
+      "warmGray": {
+        "hex": "#BFB8B0",
+        "usage": "Borders, dividers"
+      },
+      "charcoalBlack": {
+        "hex": "#1A1A1A",
+        "usage": "Body text, secondary text"
+      }
+    },
+    "gradients": {
+      "gold": {
+        "css": "linear-gradient(135deg, #C5A14E 0%, #E9D8A6 100%)",
+        "usage": "Premium badges, CTAs, decorative elements"
+      },
+      "rose": {
+        "css": "linear-gradient(135deg, #C68FA8 0%, #9BAA97 100%)",
+        "usage": "Secondary backgrounds, subtle highlights"
+      }
+    }
+  },
+
+  "typography": {
+    "fonts": {
+      "primary": {
+        "name": "Inter",
+        "type": "sans-serif",
+        "weights": [300, 400, 500, 600, 700],
+        "usage": "Body text, navigation, buttons, general content"
+      },
+      "secondary": {
+        "name": "Playfair Display",
+        "type": "serif",
+        "weights": [400, 500, 600, 700],
+        "usage": "Headings (h1-h6), logo, decorative text"
+      }
+    },
+    "scale": {
+      "hero": "4xl-6xl (36px-60px)",
+      "h2": "4xl-5xl (36px-48px)",
+      "h3": "2xl-3xl (24px-30px)",
+      "body": "base-xl (16px-20px)",
+      "small": "sm-xs (12px-14px)"
+    }
+  },
+
+  "designElements": {
+    "borderRadius": {
+      "small": "8px (rounded-lg)",
+      "medium": "16px (rounded-2xl)",
+      "large": "24px (rounded-3xl)",
+      "full": "9999px (rounded-full)"
+    },
+    "shadows": {
+      "card": "0 10px 30px rgba(0,0,0,0.1)",
+      "hover": "0 20px 40px rgba(0,0,0,0.15)",
+      "glow": "0 0 20px rgba(197,161,78,0.1)"
+    },
+    "animations": {
+      "fadeIn": "0.6s ease-in-out",
+      "slideUp": "0.8s ease-out",
+      "float": "3s ease-in-out infinite",
+      "gentleFloat": "6s ease-in-out infinite",
+      "softPulse": "4s ease-in-out infinite",
+      "bounce": "scroll indicator animation"
+    },
+    "transitions": {
+      "default": "300ms ease",
+      "hover": "transform, shadow, colors"
+    }
+  },
+
+  "pageStructure": {
+    "sections": [
+      "Header (Navigation)",
+      "Hero",
+      "About",
+      "Portfolio",
+      "Services",
+      "Testimonials",
+      "FAQ",
+      "Contact",
+      "Footer"
+    ],
+    "loadingStrategy": {
+      "immediate": ["Header", "Hero"],
+      "lazy": [
+        "About",
+        "Portfolio",
+        "Services",
+        "Testimonials",
+        "FAQ",
+        "Contact",
+        "Footer"
+      ]
+    }
+  },
+
+  "sections": {
+    "header": {
+      "component": "Header",
+      "position": "fixed",
+      "background": "deep-plum with backdrop blur",
+      "height": "64px",
+      "elements": {
+        "logo": {
+          "image": "/images/logo.jpeg",
+          "size": "40x40px",
+          "shape": "rounded-full",
+          "text": "RTistic (Playfair Display)"
+        },
+        "navigation": {
+          "items": [
+            { "label": "Home", "href": "#home" },
+            { "label": "About", "href": "#about" },
+            { "label": "Portfolio", "href": "#portfolio" },
+            { "label": "Services", "href": "#services" },
+            { "label": "Contact", "href": "#contact" }
+          ],
+          "style": "Horizontal on desktop, hamburger menu on mobile"
+        },
+        "cta": {
+          "text": "Get Quote",
+          "style": "btn-primary (gold gradient)"
+        }
+      },
+      "behavior": {
+        "scrolled": "Background becomes semi-transparent with blur",
+        "mobile": "Hamburger menu with slide-down animation"
+      }
+    },
+
+    "hero": {
+      "component": "Hero",
+      "background": "deep-plum with subtle pattern overlay",
+      "layout": "Two-column grid (content + image)",
+      "decorativeElements": [
+        "Floating floral shapes with CSS animations",
+        "Background gradient pattern",
+        "Decorative geometric shapes"
+      ],
+      "content": {
+        "heading": {
+          "line1": "Crafting Dreams",
+          "line2": "Into Reality",
+          "style": "Large serif font (Playfair), gradient text on line 2"
+        },
+        "subheading": {
+          "text": "Welcome to RTistic, Mumbai's premier paper craft gifting agency. Since 2018, we've created over 1000+ beautiful, personalized paper crafts for weddings, corporate events, and special celebrations across India.",
+          "style": "Large body text (xl), ivory-white with 90% opacity"
+        },
+        "trustBadges": [
+          { "icon": "⭐", "text": "4.9/5 Rating" },
+          { "icon": "🏆", "text": "Award Winning" },
+          { "icon": "🚚", "text": "Pan India Delivery" }
+        ],
+        "ctas": [
+          {
+            "text": "Explore Our Work",
+            "href": "#portfolio",
+            "style": "btn-primary (gold)"
+          },
+          {
+            "text": "Get WhatsApp Quote",
+            "href": "https://wa.me/919876543210",
+            "style": "btn-secondary (dusty-rose)"
+          }
+        ],
+        "stats": [
+          { "number": "500+", "label": "Happy Clients" },
+          { "number": "1000+", "label": "Projects Done" },
+          { "number": "5+", "label": "Years Experience" }
+        ]
+      },
+      "image": {
+        "src": "/images/art1.jpeg",
+        "alt": "Premium handmade wedding invitation with gold foil detailing",
+        "size": "600x700px",
+        "style": "Rounded corners, shadow, decorative frame"
+      },
+      "scrollIndicator": {
+        "position": "Bottom center",
+        "animation": "Bounce animation",
+        "action": "Scroll to About section"
+      }
+    },
+
+    "about": {
+      "component": "About",
+      "background": "ivory-white",
+      "layout": "Two-column grid (content + images)",
+      "content": {
+        "heading": "About RTistic",
+        "paragraphs": [
+          "At RTistic, we believe that every moment deserves to be celebrated with something truly special. Our journey began in 2018 when our founder, Rupali, started crafting personalized paper gifts for friends and family from her small Mumbai apartment.",
+          "What started as a passion project quickly grew into a full-service gifting agency. Today, we've created over 1000+ beautiful paper crafts for clients across India, from intimate wedding invitations to grand corporate events. Our team of skilled artisans brings years of experience and an unwavering commitment to excellence."
+        ],
+        "mission": {
+          "icon": "💝",
+          "title": "Our Mission",
+          "text": "To transform ordinary moments into extraordinary memories through handcrafted paper creations that tell your unique story.",
+          "style": "Gold gradient background card"
+        },
+        "features": [
+          {
+            "icon": "🎨",
+            "title": "Custom Design",
+            "description": "Every piece is uniquely crafted to match your vision and requirements."
+          },
+          {
+            "icon": "✨",
+            "title": "Premium Quality",
+            "description": "We use only the finest materials to ensure lasting beauty and durability."
+          },
+          {
+            "icon": "💝",
+            "title": "Personal Touch",
+            "description": "Each creation is infused with love and attention to detail."
+          },
+          {
+            "icon": "🚚",
+            "title": "Nationwide Delivery",
+            "description": "We deliver our beautiful creations across India with care."
+          }
+        ]
+      },
+      "images": {
+        "main": {
+          "src": "/images/art2.jpeg",
+          "size": "500x400px",
+          "alt": "RTistic handmade paper craft workshop in Mumbai"
+        },
+        "secondary": [
+          {
+            "src": "/images/art3.jpeg",
+            "size": "250x200px",
+            "alt": "Handmade paper craft detail with gold foil"
+          },
+          {
+            "src": "/images/art4.jpeg",
+            "size": "250x200px",
+            "alt": "Custom handcrafted paper with traditional Indian motifs",
+            "badge": "Handmade"
+          }
+        ]
+      }
+    },
+
+    "portfolio": {
+      "component": "Portfolio",
+      "background": "deep-plum",
+      "content": {
+        "heading": "Our Portfolio",
+        "subheading": "Explore our collection of beautiful paper craft creations. Each piece is carefully crafted with love and attention to detail.",
+        "categoryFilter": [
+          { "id": "all", "label": "All Work" },
+          { "id": "weddings", "label": "Weddings" },
+          { "id": "corporate", "label": "Corporate" },
+          { "id": "personal", "label": "Personal Gifts" },
+          { "id": "events", "label": "Events" }
+        ]
+      },
+      "portfolioItems": [
+        {
+          "id": 1,
+          "title": "Elegant Wedding Invitations",
+          "category": "weddings",
+          "image": "/images/art1.jpeg",
+          "description": "Custom-designed wedding invitation suite with gold foil detailing",
+          "client": "Priya & Rajesh",
+          "price": "₹8,500",
+          "story": "Created for Priya & Rajesh's Mumbai wedding. The couple wanted something elegant yet traditional, so we incorporated gold foil with intricate mandala patterns. 200 invitations delivered in 3 weeks.",
+          "cta": "Order Similar"
+        },
+        {
+          "id": 2,
+          "title": "Corporate Gift Boxes",
+          "category": "corporate",
+          "image": "/images/art2.jpeg",
+          "description": "Premium corporate gift packaging for client appreciation",
+          "client": "Tata Group",
+          "price": "₹12,000",
+          "story": "Designed for Tata Group's Diwali client gifts. Each box contained premium items wrapped in custom-designed paper with the company logo. 500 boxes delivered across 5 cities.",
+          "cta": "Get Corporate Quote"
+        },
+        {
+          "id": 3,
+          "title": "Birthday Celebration Kit",
+          "category": "personal",
+          "image": "/images/art3.jpeg",
+          "description": "Personalized birthday celebration paper crafts and decorations",
+          "client": "Aarav's Family",
+          "price": "₹3,200",
+          "cta": "Create Birthday Magic"
+        },
+        {
+          "id": 4,
+          "title": "Festival Greeting Cards",
+          "category": "personal",
+          "image": "/images/art4.jpeg",
+          "description": "Handcrafted festival greeting cards with traditional motifs",
+          "client": "Patel Enterprises",
+          "price": "₹4,500",
+          "cta": "Design Festival Cards"
+        },
+        {
+          "id": 5,
+          "title": "Anniversary Memory Book",
+          "category": "personal",
+          "image": "/images/art5.jpeg",
+          "description": "Custom anniversary memory book with photo pockets",
+          "client": "Sharma Family",
+          "price": "₹6,800",
+          "cta": "Create Memory Book"
+        },
+        {
+          "id": 6,
+          "title": "Corporate Event Materials",
+          "category": "corporate",
+          "image": "/images/art6.jpeg",
+          "description": "Complete event branding and paper materials",
+          "client": "Infosys",
+          "price": "₹15,000",
+          "cta": "Plan Corporate Event"
+        },
+        {
+          "id": 7,
+          "title": "Bridal Shower Favors",
+          "category": "weddings",
+          "image": "/images/art7.jpeg",
+          "description": "Beautiful bridal shower favor boxes and tags",
+          "client": "Ananya's Bridal Shower",
+          "price": "₹2,800",
+          "cta": "Order Bridal Favors"
+        },
+        {
+          "id": 8,
+          "title": "Baby Shower Decorations",
+          "category": "events",
+          "image": "/images/art8.jpeg",
+          "description": "Adorable baby shower paper decorations and banners",
+          "client": "Riya's Baby Shower",
+          "price": "₹4,200",
+          "cta": "Design Baby Shower"
+        },
+        {
+          "id": 9,
+          "title": "Holiday Gift Wrapping",
+          "category": "personal",
+          "image": "/images/art9.jpeg",
+          "description": "Festive holiday gift wrapping and tags collection",
+          "client": "Kumar Family",
+          "price": "₹3,500",
+          "cta": "Wrap Holiday Gifts"
+        }
+      ],
+      "layout": "3-column grid on desktop, responsive",
+      "cardStyle": "White background, image + content, hover effects",
+      "cta": {
+        "heading": "Love What You See?",
+        "text": "Let's create something beautiful together for your special occasion.",
+        "button": "Start Your Project"
+      }
+    },
+
+    "services": {
+      "component": "Services",
+      "background": "ivory-white",
+      "content": {
+        "heading": "Our Services",
+        "subheading": "From intimate celebrations to grand events, we offer comprehensive paper craft solutions tailored to your needs and budget."
+      },
+      "servicesList": [
+        {
+          "icon": "💒",
+          "title": "Wedding Paper Crafts",
+          "description": "Complete wedding stationery suite including invitations, save-the-dates, menus, place cards, and thank you notes.",
+          "features": [
+            "Custom Design & Branding",
+            "Premium Materials (Gold Foil, Handmade Paper)",
+            "2-3 Week Turnaround",
+            "Nationwide Delivery",
+            "Unlimited Revisions",
+            "Sample Options Available"
+          ],
+          "price": "Starting from ₹5,000",
+          "timeline": "2-3 weeks",
+          "includes": "Invitations, Save-the-dates, Menus, Place cards, Thank you notes",
+          "popular": true
+        },
+        {
+          "icon": "🏢",
+          "title": "Corporate Gifts",
+          "description": "Professional corporate gift packaging, branded materials, and event stationery for business occasions.",
+          "features": [
+            "Brand Consistency & Logo Integration",
+            "Bulk Orders (100-10,000+ pieces)",
+            "Custom Branding & Colors",
+            "Premium Quality Materials",
+            "Volume Discounts Available",
+            "Dedicated Account Manager"
+          ],
+          "price": "Starting from ₹2,000",
+          "timeline": "1-2 weeks",
+          "includes": "Gift boxes, Branded stationery, Event materials, Welcome kits",
+          "popular": false
+        },
+        {
+          "icon": "🎉",
+          "title": "Event Decorations",
+          "description": "Beautiful paper decorations for birthdays, anniversaries, baby showers, and special celebrations.",
+          "features": [
+            "Custom Themes & Color Matching",
+            "Installation Support (Mumbai)",
+            "Unique Designs & Props",
+            "Photo Booth Backdrops",
+            "Centerpieces & Banners",
+            "Cleanup Service Available"
+          ],
+          "price": "Starting from ₹3,000",
+          "timeline": "1-2 weeks",
+          "includes": "Banners, Centerpieces, Photo props, Backdrops, Table decorations",
+          "popular": true
+        },
+        {
+          "icon": "🎁",
+          "title": "Personal Gifts",
+          "description": "Thoughtful handmade paper gifts, memory books, greeting cards, and personalized items for loved ones.",
+          "features": [
+            "Fully Personalized & Custom",
+            "Handcrafted with Love",
+            "Gift Wrapping Included",
+            "Personal Message Cards",
+            "Memory Books & Scrapbooks",
+            "Same-day Delivery (Mumbai)"
+          ],
+          "price": "Starting from ₹1,000",
+          "timeline": "1 week",
+          "includes": "Greeting cards, Memory books, Gift boxes, Personalized items",
+          "popular": false
+        }
+      ],
+      "process": [
+        {
+          "step": "01",
+          "title": "Consultation",
+          "description": "We discuss your vision, requirements, and preferences in detail."
+        },
+        {
+          "step": "02",
+          "title": "Design",
+          "description": "Our team creates custom designs and presents you with options."
+        },
+        {
+          "step": "03",
+          "title": "Approval",
+          "description": "You review and approve the final design before production."
+        },
+        {
+          "step": "04",
+          "title": "Creation",
+          "description": "We craft your beautiful paper creations with care and precision."
+        },
+        {
+          "step": "05",
+          "title": "Delivery",
+          "description": "Your finished products are carefully packaged and delivered."
+        }
+      ],
+      "cta": {
+        "background": "Gold gradient",
+        "heading": "Ready to Start Your Project?",
+        "text": "Contact us today for a free consultation and quote.",
+        "buttons": [
+          { "text": "Get Free Quote", "style": "primary" },
+          { "text": "View Portfolio", "style": "secondary" }
+        ]
+      }
+    },
+
+    "testimonials": {
+      "component": "Testimonials",
+      "background": "ivory-white",
+      "content": {
+        "heading": "What Our Clients Say",
+        "subheading": "Don't just take our word for it. Here's what our satisfied clients have to say about their experience with RTistic."
+      },
+      "stats": [
+        { "number": "500+", "label": "Happy Clients" },
+        { "number": "1000+", "label": "Projects Completed" },
+        { "number": "50+", "label": "Cities Served" },
+        { "number": "98%", "label": "Client Satisfaction" }
+      ],
+      "testimonialsList": [
+        {
+          "name": "Priya Sharma",
+          "role": "Bride",
+          "location": "Mumbai",
+          "rating": 5,
+          "text": "RTistic created the most beautiful wedding invitations for our special day. The attention to detail and quality was exceptional. Our guests couldn't stop complimenting them!",
+          "project": "Wedding Invitation Suite"
+        },
+        {
+          "name": "Rajesh Kumar",
+          "role": "Corporate Client",
+          "location": "Delhi",
+          "rating": 5,
+          "text": "We've been using RTistic for our corporate gifts for 3 years now. Their professionalism and creativity never disappoint. Our clients love the personalized touch.",
+          "project": "Corporate Gift Packaging"
+        },
+        {
+          "name": "Anita Patel",
+          "role": "Event Organizer",
+          "location": "Bangalore",
+          "rating": 5,
+          "text": "The baby shower decorations were absolutely perfect! RTistic understood our vision and brought it to life beautifully. Highly recommended for any special occasion.",
+          "project": "Baby Shower Decorations"
+        },
+        {
+          "name": "Vikram Singh",
+          "role": "Groom",
+          "location": "Pune",
+          "rating": 5,
+          "text": "From consultation to delivery, RTistic made our wedding planning stress-free. The quality of their work exceeded our expectations. Worth every penny!",
+          "project": "Complete Wedding Stationery"
+        }
+      ],
+      "clientLogos": [
+        "Tata Group",
+        "Reliance",
+        "Infosys",
+        "Wipro",
+        "Mahindra",
+        "Godrej"
+      ],
+      "cta": {
+        "heading": "Ready to Join Our Happy Clients?",
+        "text": "Let us create something beautiful for your special occasion.",
+        "buttons": [
+          { "text": "Get Free Quote", "style": "primary" },
+          { "text": "View Portfolio", "style": "secondary" }
+        ]
+      }
+    },
+
+    "faq": {
+      "component": "FAQ",
+      "background": "deep-plum",
+      "content": {
+        "heading": "Frequently Asked Questions",
+        "subheading": "Got questions? We've got answers! Here are the most common questions our clients ask."
+      },
+      "questions": [
+        {
+          "question": "How long does it take to complete a project?",
+          "answer": "Project timelines vary based on complexity and quantity. Wedding invitations typically take 2-3 weeks, corporate gifts 1-2 weeks, and personal gifts 1 week. Rush orders are available for urgent projects with a 25% surcharge."
+        },
+        {
+          "question": "What is your pricing structure?",
+          "answer": "Our pricing starts from ₹1,000 for personal gifts, ₹2,000 for corporate gifts, ₹3,000 for event decorations, and ₹5,000 for wedding stationery. Final pricing depends on design complexity, materials used, and quantity ordered. We provide detailed quotes within 24 hours."
+        },
+        {
+          "question": "Do you offer customization options?",
+          "answer": "Absolutely! Every project is fully customizable. We can match your brand colors, incorporate specific themes, add personal messages, and create unique designs based on your vision. Our design team works closely with you throughout the process."
+        },
+        {
+          "question": "What areas do you deliver to?",
+          "answer": "We deliver nationwide across India. Local Mumbai deliveries are free, while other cities have shipping charges based on weight and distance. Express delivery options are available for urgent orders."
+        },
+        {
+          "question": "What materials do you use?",
+          "answer": "We use premium quality papers, cardstock, and embellishments sourced from trusted suppliers. Our materials include handmade papers, metallic foils, ribbons, beads, and eco-friendly options. All materials are carefully selected for durability and aesthetic appeal."
+        },
+        {
+          "question": "Can I see samples before placing an order?",
+          "answer": "Yes! We provide physical samples for wedding invitations and corporate projects. Sample charges are ₹500 per design, which is fully refundable when you place your order. Digital mockups are provided free of charge."
+        },
+        {
+          "question": "What if I'm not satisfied with the final product?",
+          "answer": "Your satisfaction is our priority. We offer unlimited revisions during the design phase and will remake products if they don't meet our quality standards. We have a 100% satisfaction guarantee on all our work."
+        },
+        {
+          "question": "Do you handle bulk orders for corporate clients?",
+          "answer": "Yes, we specialize in bulk corporate orders and offer volume discounts. We can handle orders from 100 to 10,000+ pieces with consistent quality and timely delivery. Corporate clients also get dedicated account management."
+        },
+        {
+          "question": "How do I place an order?",
+          "answer": "Simply fill out our contact form, call us at +91 98765 43210, or WhatsApp us. We'll schedule a free consultation to understand your requirements and provide a detailed quote within 24 hours."
+        },
+        {
+          "question": "Do you offer installation services for event decorations?",
+          "answer": "Yes, we provide installation services for event decorations in Mumbai and surrounding areas. Our team handles setup, arrangement, and cleanup. Installation charges are separate and quoted based on complexity and location."
+        }
+      ],
+      "cta": {
+        "heading": "Still Have Questions?",
+        "text": "We're here to help! Contact us directly for personalized assistance.",
+        "buttons": [
+          {
+            "text": "WhatsApp Us",
+            "href": "https://wa.me/919876543210",
+            "style": "whatsapp"
+          },
+          { "text": "Contact Form", "href": "#contact", "style": "primary" }
+        ]
+      }
+    },
+
+    "contact": {
+      "component": "Contact",
+      "background": "deep-plum",
+      "content": {
+        "heading": "Get In Touch",
+        "subheading": "Ready to bring your paper craft vision to life? We'd love to hear from you and discuss how we can make your special occasion even more memorable."
+      },
+      "form": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Full Name",
+            "required": true,
+            "placeholder": "Your full name"
+          },
+          {
+            "name": "email",
+            "type": "email",
+            "label": "Email Address",
+            "required": true,
+            "placeholder": "your@email.com"
+          },
+          {
+            "name": "phone",
+            "type": "tel",
+            "label": "Phone Number",
+            "required": false,
+            "placeholder": "+91 98765 43210"
+          },
+          {
+            "name": "service",
+            "type": "select",
+            "label": "Service Interest",
+            "required": false,
+            "options": [
+              { "value": "", "label": "Select a service" },
+              { "value": "wedding", "label": "Wedding Paper Crafts" },
+              { "value": "corporate", "label": "Corporate Gifts" },
+              { "value": "event", "label": "Event Decorations" },
+              { "value": "personal", "label": "Personal Gifts" },
+              { "value": "other", "label": "Other" }
+            ]
+          },
+          {
+            "name": "message",
+            "type": "textarea",
+            "label": "Message",
+            "required": true,
+            "rows": 5,
+            "placeholder": "Tell us about your project requirements, timeline, and any specific ideas you have..."
+          }
+        ],
+        "submitButton": "Send Message",
+        "apiEndpoint": "/api/contact"
+      },
+      "contactInfo": [
+        {
+          "icon": "📧",
+          "title": "Email",
+          "details": "hello@rtistic.com",
+          "link": "mailto:hello@rtistic.com"
+        },
+        {
+          "icon": "📞",
+          "title": "Phone",
+          "details": "+91 98765 43210",
+          "link": "tel:+919876543210"
+        },
+        {
+          "icon": "📍",
+          "title": "Location",
+          "details": "Mumbai, Maharashtra, India",
+          "link": "#"
+        },
+        {
+          "icon": "⏰",
+          "title": "Business Hours",
+          "details": "Mon - Sat: 9AM - 7PM",
+          "link": "#"
+        }
+      ],
+      "socialLinks": [
+        {
+          "name": "Instagram",
+          "icon": "📷",
+          "handle": "@rtistic",
+          "url": "https://www.instagram.com/rtistic"
+        },
+        {
+          "name": "Facebook",
+          "icon": "📘",
+          "handle": "RTistic",
+          "url": "https://www.facebook.com/rtistic"
+        },
+        {
+          "name": "Pinterest",
+          "icon": "📌",
+          "handle": "RTistic",
+          "url": "https://www.pinterest.com/rtistic"
+        },
+        {
+          "name": "WhatsApp",
+          "icon": "💬",
+          "handle": "+91 98765 43210",
+          "url": "https://wa.me/919876543210"
+        }
+      ],
+      "quickResponse": {
+        "icon": "⚡",
+        "title": "Quick Response Guarantee",
+        "description": "We respond to all inquiries within 24 hours. For urgent projects, contact us directly via WhatsApp for immediate assistance.",
+        "background": "Gold gradient"
+      }
+    },
+
+    "footer": {
+      "component": "Footer",
+      "background": "deep-plum",
+      "textColor": "ivory-white",
+      "layout": "4-column grid on desktop",
+      "sections": {
+        "companyInfo": {
+          "logo": "/images/logo.jpeg",
+          "text": "Creating beautiful, personalized paper crafts that make every moment special. Handcrafted with love and attention to detail.",
+          "socialLinks": [
+            {
+              "name": "Instagram",
+              "icon": "📷",
+              "url": "https://www.instagram.com/rtistic"
+            },
+            {
+              "name": "Facebook",
+              "icon": "📘",
+              "url": "https://www.facebook.com/rtistic"
+            },
+            {
+              "name": "Pinterest",
+              "icon": "📌",
+              "url": "https://www.pinterest.com/rtistic"
+            },
+            {
+              "name": "WhatsApp",
+              "icon": "💬",
+              "url": "https://wa.me/919876543210"
+            }
+          ]
+        },
+        "quickLinks": {
+          "title": "Quick Links",
+          "links": [
+            { "label": "Home", "href": "#home" },
+            { "label": "About", "href": "#about" },
+            { "label": "Portfolio", "href": "#portfolio" },
+            { "label": "Services", "href": "#services" },
+            { "label": "Contact", "href": "#contact" }
+          ]
+        },
+        "services": {
+          "title": "Our Services",
+          "items": [
+            "Wedding Paper Crafts",
+            "Corporate Gifts",
+            "Event Decorations",
+            "Personal Gifts",
+            "Custom Designs"
+          ]
+        },
+        "contactInfo": {
+          "title": "Contact Info",
+          "items": [
+            {
+              "icon": "📧",
+              "label": "Email",
+              "value": "hello@rtistic.com",
+              "link": "mailto:hello@rtistic.com"
+            },
+            {
+              "icon": "📞",
+              "label": "Phone",
+              "value": "+91 98765 43210",
+              "link": "tel:+919876543210"
+            },
+            {
+              "icon": "📍",
+              "label": "Location",
+              "value": "Mumbai, Maharashtra, India"
+            }
+          ]
+        }
+      },
+      "bottomBar": {
+        "copyright": "© 2025 RTistic. All rights reserved. Crafted with ❤️ in India.",
+        "links": [
+          { "label": "Privacy Policy", "href": "#" },
+          { "label": "Terms of Service", "href": "#" },
+          { "label": "Refund Policy", "href": "#" }
+        ]
+      }
+    }
+  },
+
+  "interactions": {
+    "scrollBehavior": "smooth",
+    "hoverEffects": {
+      "buttons": "Transform up, shadow increase",
+      "cards": "Transform up, shadow increase, scale image",
+      "links": "Color change to gold"
+    },
+    "animations": {
+      "onView": "Fade in and slide up on scroll into view",
+      "delays": "Staggered delays for list items (0.1s increments)",
+      "duration": "0.6s - 0.8s for most animations"
+    }
+  },
+
+  "responsiveDesign": {
+    "breakpoints": {
+      "mobile": "< 768px",
+      "tablet": "768px - 1024px",
+      "desktop": "> 1024px"
+    },
+    "mobileOptimizations": {
+      "navigation": "Hamburger menu",
+      "grid": "Single column for most sections",
+      "textSize": "Reduced heading sizes",
+      "spacing": "Reduced padding and margins"
+    }
+  },
+
+  "seo": {
+    "title": "RTistic - Premium Paper Craft Gifting Agency | Handmade Creations",
+    "description": "RTistic is a premium paper craft gifting agency specializing in handmade creations. We craft beautiful, personalized paper gifts for all occasions. Based in India, serving clients worldwide.",
+    "keywords": "paper craft, handmade gifts, personalized gifts, Indian crafts, wedding gifts, corporate gifts, paper art, custom designs",
+    "ogImage": "/images/logo.jpeg",
+    "themeColor": "#2C0F24"
+  },
+
+  "performance": {
+    "lazyLoading": "All sections except Header and Hero",
+    "imageOptimization": "Next.js Image component with responsive sizes",
+    "codesplitting": "Dynamic imports for below-fold components",
+    "animations": "CSS-based where possible, Framer Motion for complex"
+  },
+
+  "accessibility": {
+    "ariaLabels": "All interactive elements labeled",
+    "focusStates": "Visible focus rings on all interactive elements",
+    "semanticHTML": "Proper heading hierarchy and semantic tags",
+    "altText": "Descriptive alt text for all images"
+  }
+}

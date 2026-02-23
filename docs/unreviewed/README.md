@@ -22,17 +22,20 @@ A premium paper craft gifting agency specializing in handmade creations for spec
 ## Quick Start
 
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 2. **Set up environment:**
    Create `.env.local`:
+
    ```bash
    MONGODB_URI=your_mongodb_connection_string
    ```
 
 3. **Run development server:**
+
    ```bash
    npm run dev
    ```
@@ -61,4 +64,4 @@ Deploy to Vercel with MongoDB Atlas:
 
 ---
 
-*RTistic - Crafting memories, one paper creation at a time.*
+_RTistic - Crafting memories, one paper creation at a time._
